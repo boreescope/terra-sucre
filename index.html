@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TERRA SUCRE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:#0D0E0F;color:#fff;font-family:'Noto Sans KR',sans-serif;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased;}
+a{color:#fff;text-decoration:none;}
+a:hover{color:#B1B3B5;}
+img{display:block;}
+
+/* Header */
+.header{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;padding:0 28px;background:#0D0E0F;border-bottom:1px solid rgba(255,255,255,0.12);}
+.header nav{display:flex;gap:28px;font-size:11px;font-weight:500;letter-spacing:0.1em;}
+.header .logo{font-family:'Bebas Neue',sans-serif;font-size:42px;font-weight:400;letter-spacing:-0.02em;text-align:center;white-space:nowrap;}
+.header .right{display:flex;justify-content:flex-end;gap:24px;font-size:11px;font-weight:500;letter-spacing:0.1em;color:#7E8082;}
+
+/* Hero Slider */
+.hero{position:relative;height:520px;overflow:hidden;background:#000;}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1200ms ease;}
+.hero img.active{opacity:1;}
+.hero .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,14,15,0.35) 0%,rgba(13,14,15,0) 45%,rgba(13,14,15,0.8) 100%);pointer-events:none;}
+.hero .caption{position:absolute;left:28px;bottom:28px;display:flex;align-items:baseline;gap:20px;font-size:11px;font-weight:500;letter-spacing:0.12em;color:#B1B3B5;}
+.hero .caption .divider{color:#4B4D4F;}
+.hero .caption .desc{font-weight:300;letter-spacing:-0.01em;font-size:12px;color:#7E8082;}
+
+/* Tab Bar */
+.tabbar{display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:72px;border-bottom:1px solid rgba(255,255,255,0.12);position:sticky;top:64px;z-index:40;background:#0D0E0F;}
+.tabbar .tabs{display:flex;gap:6px;}
+.tabbar button{appearance:none;border:1px solid rgba(255,255,255,0.18);background:transparent;color:#B1B3B5;font:500 11px/1 'Noto Sans KR',sans-serif;letter-spacing:0.1em;padding:10px 16px;border-radius:9999px;cursor:pointer;transition:all 150ms;}
+.tabbar button.active{border-color:#fff;background:#fff;color:#0D0E0F;}
+.tabbar .note{font-size:11px;font-weight:300;color:#4B4D4F;letter-spacing:0.02em;}
+
+/* Menu Section */
+.menu-section{padding:72px 28px 24px;}
+.menu-section .section-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:44px;}
+.menu-section .section-header .left{display:flex;align-items:baseline;gap:18px;}
+.menu-section .section-header .label{font-size:12px;font-weight:500;letter-spacing:0.14em;}
+.menu-section .section-header .sub{font-size:12px;font-weight:300;color:#4B4D4F;}
+.menu-section .section-header .count{font-size:11px;color:#4B4D4F;letter-spacing:0.1em;}
+
+/* Menu Grid */
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:64px 24px;}
+.menu-card{display:flex;flex-direction:column;gap:16px;}
+.menu-card .img-wrap{position:relative;display:block;overflow:hidden;background:#000;aspect-ratio:4/5;cursor:pointer;}
+.menu-card .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform 1000ms cubic-bezier(0.22,1,0.36,1);}
+.menu-card .img-wrap:hover img.primary{transform:scale(1.04);}
+.menu-card .img-wrap img.hover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 600ms cubic-bezier(0.22,1,0.36,1);}
+.menu-card .img-wrap img.hover-img.visible{opacity:1;}
+.menu-card .title-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;}
+.menu-card .title-row h3{margin:0;font-size:17px;font-weight:500;letter-spacing:-0.01em;}
+.menu-card .title-row .price{font-size:13px;font-weight:400;color:#B1B3B5;white-space:nowrap;}
+.menu-card .desc-block{display:flex;flex-direction:column;gap:4px;}
+.menu-card .alien-text{font-size:13px;font-weight:500;color:#B1B3B5;letter-spacing:0.02em;}
+.menu-card .kr-text{font-size:12px;font-weight:300;color:#7E8082;line-height:1.7;}
+
+/* Footer */
+.footer{padding:56px 28px 48px;border-top:1px solid rgba(255,255,255,0.12);display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;align-items:start;}
+.footer .brand p{margin:0;line-height:1.7;}
+.footer .brand .alien{font-size:14px;font-weight:500;color:#B1B3B5;letter-spacing:0.03em;}
+.footer .brand .en,.footer .brand .ko{font-size:11px;font-weight:300;color:#7E8082;line-height:1.8;}
+.footer .col{display:flex;flex-direction:column;gap:8px;font-size:11px;font-weight:300;color:#B1B3B5;}
+.footer .col .col-title{color:#7E8082;letter-spacing:0.14em;margin-bottom:4px;}
+.footer .col a{color:#B1B3B5;}
+.footer .col .copy{margin-top:12px;color:#4B4D4F;}
+
+/* Hidden section */
+.section-hidden{display:none;}
+
+/* Mobile */
+@media(max-width:768px){
+  .header{grid-template-columns:1fr;justify-items:center;height:auto;padding:16px 20px;gap:10px;}
+  .header nav{gap:16px;font-size:10px;}
+  .header .logo{font-size:32px;}
+  .header .right{justify-content:center;}
+  .hero{height:280px;}
+  .tabbar{flex-direction:column;height:auto;padding:16px 20px;gap:12px;align-items:flex-start;}
+  .menu-section{padding:40px 20px 16px;}
+  .menu-section .section-header{flex-direction:column;gap:8px;}
+  .menu-grid{grid-template-columns:1fr;gap:48px;}
+  .footer{grid-template-columns:1fr;padding:40px 20px;gap:28px;}
+  .lightbox .lb-nav{font-size:24px;}
+  .lightbox .lb-prev{left:12px;}
+  .lightbox .lb-next{right:12px;}
+}
+
+/* Lightbox */
+.lightbox{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;cursor:pointer;}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:85vw;max-height:85vh;object-fit:contain;border-radius:4px;cursor:default;}
+.lightbox .lb-close{position:absolute;top:24px;right:28px;font-size:28px;color:#fff;cursor:pointer;opacity:0.7;transition:opacity 150ms;}
+.lightbox .lb-close:hover{opacity:1;}
+.lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:36px;color:#fff;cursor:pointer;opacity:0.6;transition:opacity 150ms;user-select:none;}
+.lightbox .lb-nav:hover{opacity:1;}
+.lightbox .lb-prev{left:24px;}
+.lightbox .lb-next{right:24px;}
+.lightbox .lb-counter{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:12px;color:#7E8082;letter-spacing:0.1em;}
+</style>
+</head>
+<body>
+<div style="min-width:0">
+
+  <!-- Header -->
+  <header class="header">
+    <nav>
+      <a href="#">STORES</a>
+      <a href="#">MENU</a>
+      <a href="#">PROJECTS</a>
+      <a href="#">SOCIAL</a>
+    </nav>
+    <a href="#" class="logo">TERRA SUCRE</a>
+    <div class="right">
+      <a href="#">한</a>
+      <a href="#">SEARCH</a>
+    </div>
+  </header>
+
+  <!-- Tab Bar -->
+  <div class="tabbar">
+    <div class="tabs">
+      <button class="active" data-band="ALL">ALL <span style="opacity:.5">06</span></button>
+      <button data-band="LOW">LOW BAND <span style="opacity:.5">03</span></button>
+      <button data-band="HIGH">HIGH BAND <span style="opacity:.5">03</span></button>
+    </div>
+    <div class="note">모든 메뉴는 추천 룩과 함께 제공됩니다</div>
+  </div>
+
+  <!-- HIGH BAND -->
+  <section class="menu-section" data-section="HIGH">
+    <div class="section-header">
+      <div class="left">
+        <span class="label">HIGH BAND</span>
+        <span class="sub">고주파 380–450nm · 톡 쏘듯 터지는</span>
+      </div>
+      <span class="count">01 — 03</span>
+    </div>
+    <div class="menu-grid">
+
+      <article class="menu-card">
+        <div class="img-wrap" data-gallery='["lavender-uv-dessert.jpg","lavender-uv-model.jpg"]'>
+          <img src="lavender-uv-dessert.jpg" alt="Lavender UV" class="primary">
+          <img src="lavender-uv-model.jpg" alt="" class="hover-img">
+        </div>
+        <div class="title-row">
+          <h3>LAVENDER UV</h3>
+          <span class="price">16,000,000,000</span>
+        </div>
+        <div class="desc-block">
+          <div class="alien-text">⟁⌇⟒⟟⊑ ⌐⟒⟟⌇⟒⌇</div>
+          <div class="kr-text">자외선 시럽 · 흰 초콜릿 셸 · 발광 4분</div>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <div class="img-wrap" data-gallery='["ultraviolet-hour-dessert.jpg","ultraviolet-hour-model.jpg","ultraviolet-hour-model2.jpg","ultraviolet-hour-model3.jpg"]'>
+          <img src="ultraviolet-hour-dessert.jpg" alt="Ultraviolet Hour" class="primary">
+          <img src="ultraviolet-hour-model.jpg" alt="" class="hover-img">
+          <img src="ultraviolet-hour-model2.jpg" alt="" class="hover-img">
+          <img src="ultraviolet-hour-model3.jpg" alt="" class="hover-img">
+        </div>
+        <div class="title-row">
+          <h3>ULTRAVIOLET HOUR</h3>
+          <span class="price">13,500,000,000</span>
+        </div>
+        <div class="desc-block">
+          <div class="alien-text">⌬⟒⟟⌐⟟⌇ ⌇⟒⟟⊑⟒⌐</div>
+          <div class="kr-text">블루베리 · 요구르트 젤 · 청색 산도 · 발광 8분</div>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <div class="img-wrap" data-gallery='["prism-citron-dessert.jpg","prism-citron-model.jpg"]'>
+          <img src="prism-citron-dessert.jpg" alt="Prism Citron" class="primary">
+          <img src="prism-citron-model.jpg" alt="" class="hover-img">
+        </div>
+        <div class="title-row">
+          <h3>PRISM CITRON</h3>
+          <span class="price">15,500,000,000</span>
+        </div>
+        <div class="desc-block">
+          <div class="alien-text">⟟⌐⌇⟒⟟⊑ ⌐⟒⟟⌇⟒⌐</div>
+          <div class="kr-text">유자 · 라임 껍질 · 프리즘 조각 · 발광 후 무지개 20분</div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- LOW BAND -->
+  <section class="menu-section" data-section="LOW">
+    <div class="section-header">
+      <div class="left">
+        <span class="label">LOW BAND</span>
+        <span class="sub">저주파 620–780nm · 느리고 깊게 번지는</span>
+      </div>
+      <span class="count">04 — 06</span>
+    </div>
+    <div class="menu-grid">
+
+      <article class="menu-card">
+        <div class="img-wrap" data-gallery='["velvet-umbra-dessert.jpg","velvet-umbra-model.jpg"]'>
+          <img src="velvet-umbra-dessert.jpg" alt="Velvet Umbra" class="primary">
+          <img src="velvet-umbra-model.jpg" alt="" class="hover-img">
+        </div>
+        <div class="title-row">
+          <h3>SALINE</h3>
+          <span class="price">14,000,000,000</span>
+        </div>
+        <div class="desc-block">
+          <div class="alien-text">⌐⟒⟟⌇ ⌇⟒⟟⊑⟒⌐ ⌇⟒⟟⌐</div>
+          <div class="kr-text">소금꽃 · 발광 9분</div>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <div class="img-wrap" data-gallery='["slow-ember-dessert.jpg","slow-ember-model.jpg"]'>
+          <img src="slow-ember-dessert.jpg" alt="Slow Ember" class="primary">
+          <img src="slow-ember-model.jpg" alt="" class="hover-img">
+        </div>
+        <div class="title-row">
+          <h3>SLOW EMBER</h3>
+          <span class="price">12,500,000,000</span>
+        </div>
+        <div class="desc-block">
+          <div class="alien-text">⌬⟟⊑⌐⟒⌇ ⌇⟒⟟⊑⟒⌐</div>
+          <div class="kr-text">태운 설탕 · 헤이즐넛 프랄린 · 발광 7분</div>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <div class="img-wrap" data-gallery='["void-cacao-dessert.jpg","void-cacao-dessert2.jpg","void-cacao-model.jpg"]'>
+          <img src="void-cacao-dessert.jpg" alt="Void Cacao" class="primary" style="filter:brightness(0.55)">
+          <img src="void-cacao-dessert2.jpg" alt="" class="hover-img">
+          <img src="void-cacao-model.jpg" alt="" class="hover-img">
+        </div>
+        <div class="title-row">
+          <h3>VOID CACAO</h3>
+          <span class="price">15,000,000,000</span>
+        </div>
+        <div class="desc-block">
+          <div class="alien-text">⟟⌐⌬⟒⟟⊑ ⌇⟒⟟⌐⌇</div>
+          <div class="kr-text">다크 카카오 92% · 활성탄 · 무화과 · 발광 미감지</div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Hero Slider -->
+  <section class="hero">
+    <img src="hero-1.jpg" alt="" class="active" data-hero="0">
+    <img src="hero-2.jpg" alt="" data-hero="1">
+    <div class="overlay"></div>
+    <div class="caption">
+      <span>SEASON 87.3</span>
+      <span class="divider">|</span>
+      <span class="desc">지구의 파티세리 문법으로 빚은, 젤라티노스를 위한 광 반응 디저트</span>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="brand">
+      <p class="alien">⟁⌬⟟⌐⌬⟒⌇ ⌇⟒⟟⊑⟒⌐</p>
+      <p class="en">Earth's grammar, carved to a new skin</p>
+      <p class="ko">지구의 문법, 새 살에 새기다</p>
+    </div>
+    <div class="col">
+      <div class="col-title">STORE</div>
+      <div>중앙 굴절구 3층 · 무음 구역</div>
+      <div>11:00 — 23:00 (20:00부터 조명 저하)</div>
+      <div>예약 시 착용 룩을 미리 알려주세요</div>
+    </div>
+    <div class="col">
+      <div class="col-title">MORE</div>
+      <a href="#">PAIRING GUIDE</a>
+      <a href="#">LICENSED SILHOUETTES</a>
+      <a href="#">CAPTURE POLICY</a>
+      <span class="copy">©TERRA SUCRE</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span class="lb-close">&times;</span>
+    <span class="lb-nav lb-prev">&#8249;</span>
+    <span class="lb-nav lb-next">&#8250;</span>
+    <img src="" alt="" id="lb-img">
+    <div class="lb-counter" id="lb-counter"></div>
+  </div>
+
+</div>
+
+<script>
+// Hero Slider
+(function(){
+  const imgs = document.querySelectorAll('.hero img[data-hero]');
+  let idx = 0;
+  setInterval(()=>{
+    imgs[idx].classList.remove('active');
+    idx = (idx+1) % imgs.length;
+    imgs[idx].classList.add('active');
+  }, 4500);
+})();
+
+// Tab Filter
+(function(){
+  const btns = document.querySelectorAll('.tabbar button');
+  const highSection = document.querySelector('[data-section="HIGH"]');
+  const lowSection = document.querySelector('[data-section="LOW"]');
+  btns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      btns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const band = btn.dataset.band;
+      highSection.style.display = (band==='LOW') ? 'none' : '';
+      lowSection.style.display = (band==='HIGH') ? 'none' : '';
+    });
+  });
+})();
+
+// Hover image cycling
+(function(){
+  document.querySelectorAll('.img-wrap').forEach(wrap=>{
+    const hovers = wrap.querySelectorAll('.hover-img');
+    if(!hovers.length) return;
+    let timer = null, hIdx = 0;
+    wrap.addEventListener('mouseenter',()=>{
+      hIdx = 0;
+      hovers[hIdx].classList.add('visible');
+      if(hovers.length > 1){
+        timer = setInterval(()=>{
+          hovers[hIdx].classList.remove('visible');
+          hIdx = (hIdx+1) % hovers.length;
+          hovers[hIdx].classList.add('visible');
+        }, 1800);
+      }
+    });
+    wrap.addEventListener('mouseleave',()=>{
+      clearInterval(timer);
+      hovers.forEach(h=>h.classList.remove('visible'));
+    });
+  });
+})();
+
+// Lightbox
+(function(){
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCounter = document.getElementById('lb-counter');
+  let gallery = [], gIdx = 0;
+
+  function show(i){
+    gIdx = i;
+    lbImg.src = gallery[gIdx];
+    lbCounter.textContent = (gIdx+1) + ' / ' + gallery.length;
+  }
+  function open(imgs, startIdx){
+    gallery = imgs;
+    show(startIdx || 0);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.img-wrap[data-gallery]').forEach(wrap=>{
+    wrap.addEventListener('click',()=>{
+      const imgs = JSON.parse(wrap.dataset.gallery);
+      open(imgs, 0);
+    });
+  });
+
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click',(e)=>{ e.stopPropagation(); show((gIdx-1+gallery.length)%gallery.length); });
+  lb.querySelector('.lb-next').addEventListener('click',(e)=>{ e.stopPropagation(); show((gIdx+1)%gallery.length); });
+  lb.addEventListener('click',(e)=>{ if(e.target===lb) close(); });
+  document.addEventListener('keydown',(e)=>{
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') close();
+    if(e.key==='ArrowRight') show((gIdx+1)%gallery.length);
+    if(e.key==='ArrowLeft') show((gIdx-1+gallery.length)%gallery.length);
+  });
+})();
+</script>
+</body>
+</html>
